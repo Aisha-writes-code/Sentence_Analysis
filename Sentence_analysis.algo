@@ -1,0 +1,36 @@
+ALGORITHM Sentence_analysis
+VAR
+    sentence : STRING
+    index, length, words, vowels : INTEGER
+    char : CHARACTER
+
+BEGIN
+    // Initialize sentence and counters
+    sentence ← "I love coding"   // Assign sentence directly
+    length ← 0
+    words ← 1
+    vowels ← 0
+    index ← 1
+
+    // Loop through each character in the sentence
+    WHILE index ≤ LENGTH(sentence) DO
+    char ← sentence[index]    // Get character at position index
+    length ← length + 1
+
+    IF char IN ['A','E','I','O','U','a','e','i','o','u'] THEN
+        vowels ← vowels + 1
+    ENDIF
+
+    IF char = ' ' THEN
+        words ← words + 1
+    ENDIF
+    index ← index + 1
+    END WHILE
+
+
+    OUTPUT "Length of sentence = ", length
+    OUTPUT "Number of words = ", words
+    OUTPUT "Number of vowels= ", vowels
+END
+
+
